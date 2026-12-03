@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elzemim</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #422435;
+      font-family: Georgia, serif;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .shade {
+      position: absolute;
+      inset: 0;
+      background: rgba(30, 10, 25, .25);
+      z-index: 1;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      font-size: clamp(65px, 15vw, 150px);
+      font-style: italic;
+      font-weight: normal;
+      color: rgba(255, 187, 216, .8);
+      text-shadow: 0 4px 25px #30102080;
+    }
+
+    #message {
+      position: absolute;
+      bottom: 24px;
+      left: 20px;
+      right: 20px;
+      z-index: 2;
+      color: white;
+      text-align: center;
+      font: 15px/1.6 Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <video
+      id="bg"
+      src="./love.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    ></video>
+
+    <div class="shade"></div>
+    <h1>Elzemim</h1>
+    <p id="message" role="status"></p>
+  </main>
+
+  <script>
+    const video = document.getElementById("bg");
+    const message = document.getElementById("message");
+
+    video.muted = true;
+
+    video.addEventListener("error", () => {
+      message.textContent =
+        "Video yüklenemedi veya dosyanın video biçimi desteklenmiyor.";
+    });
+
+    video.addEventListener("playing", () => {
+      message.textContent = "";
+    });
+
+    video.play().catch(() => {
+      if (!video.error) {
+        message.textContent =
+          "Tarayıcı otomatik video oynatmayı engelledi.";
+      }
+    });
+  </script>
+</body>
+</html>
