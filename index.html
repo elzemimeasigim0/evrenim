@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#492736">
   <title>Elzemim</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      background: #422435;
-      font-family: Georgia, serif;
+      background: #492736;
+      font-family: Georgia, "Times New Roman", serif;
     }
 
     .hero {
@@ -20,54 +24,111 @@
       display: grid;
       place-items: center;
       overflow: hidden;
+      background: #492736;
     }
 
-    video {
+    .background-video {
       position: absolute;
       inset: 0;
+      z-index: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 0;
+      object-position: center;
+      pointer-events: none;
     }
 
-    .shade {
+    .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(30, 10, 25, .25);
       z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(25, 8, 20, 0.12),
+        rgba(25, 8, 20, 0.38)
+      );
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 32px 20px;
+      text-align: center;
     }
 
     h1 {
-      position: relative;
-      z-index: 2;
-      margin: 0;
-      padding: 20px;
-      text-align: center;
+      margin: 0 0 20px;
+      color: rgba(255, 188, 218, 0.82);
       font-size: clamp(65px, 15vw, 150px);
+      line-height: 1.15;
       font-style: italic;
       font-weight: normal;
-      color: rgba(255, 187, 216, .8);
-      text-shadow: 0 4px 25px #30102080;
+      text-shadow:
+        0 4px 25px rgba(40, 10, 30, 0.6),
+        0 0 40px rgba(255, 160, 200, 0.2);
     }
 
-    #message {
+    .subtitle {
+      margin: 0 0 38px;
+      color: #fff0f6;
+      font-size: clamp(17px, 3vw, 22px);
+      line-height: 1.6;
+      text-shadow: 0 2px 12px #301020;
+    }
+
+    .enter {
+      display: inline-block;
+      padding: 16px 38px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 50px;
+      background: rgba(255, 224, 237, 0.82);
+      color: #803854;
+      font-size: 23px;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .enter:hover {
+      transform: translateY(-3px);
+      background: #fff0f6;
+    }
+
+    .enter:focus-visible {
+      outline: 3px solid #ffbad8;
+      outline-offset: 6px;
+    }
+
+    #video-message {
       position: absolute;
-      bottom: 24px;
+      bottom: 20px;
       left: 20px;
       right: 20px;
-      z-index: 2;
-      color: white;
+      z-index: 3;
+      margin: 0;
       text-align: center;
-      font: 15px/1.6 Arial, sans-serif;
+      color: #fff0f6;
+      font: 14px/1.6 Arial, sans-serif;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .enter {
+        transition: none;
+      }
     }
   </style>
 </head>
+
 <body>
   <main class="hero">
     <video
-      id="bg"
-      src="./love.mp4"
+      id="background-video"
+      class="background-video"
+      src="./arkaplan.mp4"
       autoplay
       muted
       loop
@@ -76,32 +137,60 @@
       aria-hidden="true"
     ></video>
 
-    <div class="shade"></div>
-    <h1>Elzemim</h1>
-    <p id="message" role="status"></p>
+    <div class="overlay"></div>
+
+    <div class="content">
+      <h1>Elzemim</h1>
+
+      <p class="subtitle">
+        Benim en güzel iyi ki'm sensin.
+      </p>
+
+      <a class="enter" href="./loagin.html">
+        Güneşe Doğru
+      </a>
+    </div>
+
+    <p id="video-message" role="status"></p>
   </main>
 
   <script>
-    const video = document.getElementById("bg");
-    const message = document.getElementById("message");
+    const backgroundVideo =
+      document.getElementById("background-video");
 
-    video.muted = true;
+    const videoMessage =
+      document.getElementById("video-message");
 
-    video.addEventListener("error", () => {
-      message.textContent =
-        "Video yüklenemedi veya dosyanın video biçimi desteklenmiyor.";
+    backgroundVideo.muted = true;
+    backgroundVideo.defaultMuted = true;
+
+    async function startBackground() {
+      try {
+        await backgroundVideo.play();
+      } catch (error) {
+        if (!backgroundVideo.error) {
+          videoMessage.textContent =
+            "Videonun başlaması için ekranda boş bir yere dokun.";
+        }
+      }
+    }
+
+    backgroundVideo.addEventListener("playing", () => {
+      videoMessage.textContent = "";
     });
 
-    video.addEventListener("playing", () => {
-      message.textContent = "";
+    backgroundVideo.addEventListener("error", () => {
+      videoMessage.textContent =
+        "Video açılamadı. arkaplan.mp4 dosyasının adını ve biçimini kontrol et.";
     });
 
-    video.play().catch(() => {
-      if (!video.error) {
-        message.textContent =
-          "Tarayıcı otomatik video oynatmayı engelledi.";
+    document.addEventListener("pointerdown", () => {
+      if (backgroundVideo.paused && !backgroundVideo.error) {
+        startBackground();
       }
     });
+
+    startBackground();
   </script>
 </body>
 </html>
