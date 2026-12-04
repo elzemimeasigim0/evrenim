@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050308">
+<title>Senin İçin, Elzemim</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #050308;
+  color: #e9cfff;
+  font-family: Georgia, serif;
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 35px 18px;
+  background:
+    radial-gradient(ellipse at 50% 65%, #251031 0%, transparent 55%),
+    #050308;
+}
+
+#particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  top: -30px;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 70% 20% 70% 30%;
+  background: #cb8bff;
+  box-shadow: 0 0 10px #b357ff80;
+  opacity: 0;
+  animation: fall var(--duration) var(--delay) linear infinite;
+}
+
+h1, .bouquet, .note, .back {
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: normal;
+  font-style: italic;
+  text-align: center;
+  text-shadow: 0 0 25px #ae60ff60;
+}
+
+.bouquet {
+  width: min(95vw, 540px);
+  height: auto;
+  overflow: visible;
+}
+
+.root, .stem, .branch {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.root {
+  stroke: #997098;
+  stroke-width: 2.5;
+  animation: draw 1.8s ease forwards;
+}
+
+.root.small {
+  stroke-width: 1.4;
+  animation-delay: .5s;
+}
+
+.stem {
+  stroke: url(#stemColor);
+  stroke-width: 6;
+  animation: draw 2.5s 1.7s ease forwards;
+}
+
+.branch {
+  stroke: #728276;
+  stroke-width: 3;
+  animation: draw 1.5s 3s ease forwards;
+}
+
+.leaf {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scale(0);
+  opacity: 0;
+  animation: unfold 1.6s 3.2s ease forwards;
+}
+
+.leaf.late {
+  animation-delay: 3.7s;
+}
+
+.petal {
+  transform: scale(.02);
+  opacity: 0;
+  animation: unfold 2.4s var(--delay) cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+.center {
+  opacity: 0;
+  animation: appear 1.8s 5s forwards;
+}
+
+.note {
+  margin: 0 0 24px;
+  text-align: center;
+  color: #d8b3ee;
+  font-size: clamp(17px, 3vw, 21px);
+  font-style: italic;
+  line-height: 1.7;
+  opacity: 0;
+  animation: appear 2s 6s forwards;
+}
+
+.back {
+  color: #d8b3ee;
+  padding: 10px 24px;
+  border: 1px solid #ac71cb66;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 15px;
+  background: #ffffff05;
+}
+
+.back:hover { background: #a14ada20; }
+
+.back:focus-visible {
+  outline: 2px solid #d8b3ee;
+  outline-offset: 5px;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes unfold {
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes appear {
+  to { opacity: 1; }
+}
+
+@keyframes fall {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: .65; }
+  85% { opacity: .45; }
+  100% {
+    transform: translate3d(var(--drift), 115vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle { display: none; }
+  .root, .stem, .branch {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .leaf, .petal {
+    animation: none;
+    transform: scale(1);
+    opacity: 1;
+  }
+  .center, .note {
+    animation: none;
+    opacity: 1;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="scene">
+  <div id="particles" aria-hidden="true"></div>
+
+  <h1>Senin için, Elzemim.</h1>
+
+  <svg class="bouquet" viewBox="0 0 540 620"
+       role="img"
+       aria-label="Önce kökleri, sonra sapları büyüyen ve üç mor çiçek açan bitki">
+    <defs>
+      <linearGradient id="stemColor" x1="0%" y1="100%"
+                      x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#635169"/>
+        <stop offset="100%" stop-color="#8aaf92"/>
+      </linearGradient>
+
+      <linearGradient id="petalColor" x1="0%" y1="0%"
+                      x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f0cbff"/>
+        <stop offset="40%" stop-color="#b867e2"/>
+        <stop offset="100%" stop-color="#662792"/>
+      </linearGradient>
+
+      <radialGradient id="centerColor">
+        <stop offset="0%" stop-color="#fff1ff"/>
+        <stop offset="55%" stop-color="#e5b8ff"/>
+        <stop offset="100%" stop-color="#9e53c6"/>
+      </radialGradient>
+
+      <radialGradient id="groundGlow">
+        <stop offset="0%" stop-color="#b56cf0" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#b56cf0" stop-opacity="0"/>
+      </radialGradient>
+
+      <path id="petalShape"
+        d="M0 5 C-24 -10 -34 -49 -19 -72
+           C-8 -92 8 -92 19 -72
+           C34 -49 24 -10 0 5Z"/>
+    </defs>
+
+    <ellipse cx="270" cy="505" rx="145" ry="30"
+             fill="url(#groundGlow)"/>
+
+    <!-- Kökler -->
+    <g>
+      <path class="root" pathLength="1"
+        d="M270 500 Q260 528 235 544 L216 571"/>
+      <path class="root" pathLength="1"
+        d="M270 500 Q280 529 306 550 L324 579"/>
+      <path class="root" pathLength="1"
+        d="M270 500 Q270 542 266 587"/>
+      <path class="root small" pathLength="1"
+        d="M246 534 L221 539 L204 550"/>
+      <path class="root small" pathLength="1"
+        d="M231 549 L236 573"/>
+      <path class="root small" pathLength="1"
+        d="M293 540 L319 541 L342 554"/>
+      <path class="root small" pathLength="1"
+        d="M307 552 L299 577"/>
+      <path class="root small" pathLength="1"
+        d="M269 551 L251 568"/>
+      <path class="root small" pathLength="1"
+        d="M268 565 L283 583"/>
+    </g>
+
+    <!-- Üç sap -->
+    <path class="stem" pathLength="1"
+      d="M270 500 Q255 345 270 160"/>
+    <path class="stem" pathLength="1"
+      d="M270 500 Q244 375 150 260"/>
+    <path class="stem" pathLength="1"
+      d="M270 500 Q302 355 390 235"/>
+
+    <path class="branch" pathLength="1"
+      d="M266 395 Q241 365 218 350"/>
+    <path class="branch" pathLength="1"
+      d="M291 410 Q317 379 340 366"/>
+
+    <!-- Yapraklar -->
+    <path class="leaf"
+      d="M260 410 Q180 410 176 337 Q245 344 260 410"
+      fill="#64866d"/>
+    <path class="leaf late"
+      d="M286 438 Q365 423 369 355 Q302 367 286 438"
+      fill="#789b7c"/>
+    <path class="leaf late"
+      d="M265 306 Q215 286 219 238 Q269 253 265 306"
+      fill="#7da385"/>
+    <path class="leaf"
+      d="M322 335 Q382 337 407 285 Q345 280 322 335"
+      fill="#64866d"/>
+
+    <!-- Çiçek başları -->
+    <g id="leftFlower" transform="translate(150 260) rotate(-22)"></g>
+    <g id="rightFlower" transform="translate(390 235) rotate(22)"></g>
+    <g id="middleFlower" transform="translate(270 160) scale(1.12)"></g>
+  </svg>
+
+  <p class="note">
+    Köklerim sevginde,<br>
+    açan her çiçeğim sana.
+  </p>
+
+  <a class="back" href="./index.html">Başa dön</a>
+</main>
+
+<script>
+const ns = "http://www.w3.org/2000/svg";
+
+function createFlower(id, delay) {
+  const flower = document.getElementById(id);
+
+  for (let layer = 0; layer < 2; layer++) {
+    const ring = document.createElementNS(ns, "g");
+    ring.setAttribute(
+      "transform",
+      layer === 0 ? "scale(1)" : "rotate(22.5) scale(.72)"
+    );
+
+    for (let i = 0; i < 8; i++) {
+      const rotation = document.createElementNS(ns, "g");
+      rotation.setAttribute("transform", `rotate(${i * 45})`);
+
+      const petal = document.createElementNS(ns, "use");
+      petal.setAttribute("href", "#petalShape");
+      petal.setAttribute("fill", "url(#petalColor)");
+      petal.setAttribute("stroke", "#ebc2ff");
+      petal.setAttribute("stroke-opacity", ".3");
+      petal.setAttribute("stroke-width", ".7");
+      petal.classList.add("petal");
+      petal.style.setProperty(
+        "--delay",
+        `${delay + i * .09 + layer * .35}s`
+      );
+
+      rotation.appendChild(petal);
+      ring.appendChild(rotation);
+    }
+
+    flower.appendChild(ring);
+  }
+
+  const center = document.createElementNS(ns, "circle");
+  center.setAttribute("r", "12");
+  center.setAttribute("fill", "url(#centerColor)");
+  center.classList.add("center");
+  flower.appendChild(center);
+}
+
+createFlower("leftFlower", 4);
+createFlower("rightFlower", 4.4);
+createFlower("middleFlower", 4.8);
+
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+  const particle = document.createElement("span");
+  particle.className = "particle";
+  particle.style.setProperty("--left", `${Math.random() * 100}%`);
+  particle.style.setProperty("--size", `${3 + Math.random() * 6}px`);
+  particle.style.setProperty("--duration", `${9 + Math.random() * 9}s`);
+  particle.style.setProperty("--delay", `${-Math.random() * 18}s`);
+  particle.style.setProperty("--drift", `${Math.random() * 150 - 75}px`);
+  particles.appendChild(particle);
+}
+</script>
+</body>
+</html>
